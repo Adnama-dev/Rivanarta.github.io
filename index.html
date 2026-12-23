@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>UtangItung · Itung dulu, biar aman</title>
 <meta name="description" content="Bandingkan biaya pinjaman dan paylater, pantau cicilan, dan catat keuangan harian. Satu file, tanpa internet." />
-<link rel="icon" type="image/png" href="/logo.png" />
-<link rel="apple-touch-icon" href="/logo.png" />
+<link rel="icon" type="image/png" href="logo.png" />
+<link rel="apple-touch-icon" href="logo.png" />
 <style>
   :root{
     --cream:#f8f5ee; --ink:#10261d; --green:#0b3d2e; --green2:#0f5f48; --green3:#0a2e23;
@@ -485,7 +485,7 @@ function renderChrome() {
     : "";
   document.getElementById("site-header").innerHTML =
     '<div class="brand">' + back +
-      '<a class="brand" href="#/"><img class="brand-mark" src="/logo.png" alt="" width="44" height="44" />' +
+      '<a class="brand" href="#/"><img class="brand-mark" src="logo.png" alt="" width="44" height="44" />' +
         '<span><span class="brand-name">UtangItung</span><span class="brand-tag">Itung dulu, biar aman</span></span>' +
       '</a>' +
     '</div>' +
@@ -1215,7 +1215,7 @@ render();
 </script>
   <script>
 function unduhOffline() {
-  var logo = "/logo" + ".png";
+  var logo = "logo" + ".png";
   function ambil(url) {
     return fetch(url, { cache: "no-store" }).then(function (r) {
       if (!r.ok) throw new Error(url);
