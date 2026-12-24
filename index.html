@@ -2585,5 +2585,15 @@ function render() {
 window.addEventListener("hashchange", function () { closeModal(); closeDrawer(); window.scrollTo(0, 0); render(); });
 render();
 </script>
+  <script>
+(function () {
+  var logo = document.querySelector(".brand-mark-img");
+  if (!logo) return;
+  var icon = document.createElement("link");
+  icon.rel = "icon";
+  icon.href = logo.src;
+  document.head.appendChild(icon);
+})();
+</script>
 </body>
 </html>
