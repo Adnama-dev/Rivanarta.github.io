@@ -2590,10 +2590,27 @@ render();
 (function () {
   var logo = document.querySelector(".brand-mark-img");
   if (!logo) return;
-  var icon = document.createElement("link");
-  icon.rel = "icon";
-  icon.href = logo.src;
-  document.head.appendChild(icon);
+  var img = new Image();
+  img.onload = function () {
+    var s = 64, r = 16;
+    var c = document.createElement("canvas");
+    c.width = c.height = s;
+    var x = c.getContext("2d");
+    x.beginPath();
+    x.moveTo(r, 0);
+    x.arcTo(s, 0, s, s, r);
+    x.arcTo(s, s, 0, s, r);
+    x.arcTo(0, s, 0, 0, r);
+    x.arcTo(0, 0, s, 0, r);
+    x.closePath();
+    x.clip();
+    x.drawImage(img, 0, 0, s, s);
+    var icon = document.createElement("link");
+    icon.rel = "icon";
+    icon.href = c.toDataURL("image/png");
+    document.head.appendChild(icon);
+  };
+  img.src = logo.src;
 })();
 </script>
 </body>
